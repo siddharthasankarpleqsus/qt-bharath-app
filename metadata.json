@@ -1,0 +1,6 @@
+{
+  "name": "QT Bharath — Pleqsus India Foundation",
+  "description": "Serving and empowering our trans and queer community across rural and urban India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

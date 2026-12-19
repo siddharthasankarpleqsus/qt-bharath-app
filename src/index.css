@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", "Noto Sans Bengali", Georgia, serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-color: #160710;
+    color: #FAF5EA;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.viewport-lock {
+  height: 100vh;
+  height: 100dvh;
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.animate-ticker {
+  will-change: transform;
+  animation: ticker-scroll 18s linear infinite;
+}
+
+@keyframes rainbow-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.animate-rainbow-border {
+  background: linear-gradient(
+    90deg,
+    #F43F5E 0%,
+    #FB923C 16%,
+    #FACC15 33%,
+    #34D399 50%,
+    #38BDF8 66%,
+    #A855F7 83%,
+    #F43F5E 100%
+  );
+  background-size: 200% 100%;
+  animation: rainbow-flow 5s linear infinite;
+}
+
+@keyframes audio-hand-tap {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  18% {
+    transform: translate3d(1.5px, -2px, 0) scale(1.03);
+  }
+  34% {
+    transform: translate3d(-2.5px, 1.5px, 0) scale(0.92);
+  }
+  48% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes audio-tap-ring {
+  0%,
+  26% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  36% {
+    opacity: 0.78;
+    transform: scale(0.9);
+  }
+  64%,
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+.animate-audio-hand-tap {
+  will-change: transform;
+  animation: audio-hand-tap 2.4s ease-in-out infinite;
+}
+
+.animate-audio-tap-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: audio-tap-ring 2.4s ease-out infinite;
+}
+
+@keyframes vertical-cascade-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-vertical-carousel {
+  display: block;
+  will-change: transform;
+  animation: vertical-cascade-down 18s linear infinite;
+}
+
+.vertical-carousel-wrap:active .animate-vertical-carousel,
+.vertical-carousel-wrap[data-paused="true"] .animate-vertical-carousel {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-audio-hand-tap,
+  .animate-audio-tap-ring {
+    animation: none;
+  }
+}
+
